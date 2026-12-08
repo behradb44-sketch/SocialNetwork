@@ -1,0 +1,16 @@
+{
+  "name": "SocialNetwork",
+  "short_name": "SocialNetwork",
+  "description": "فضایی دوستانه برای گفتگو و اشتراک نوشته‌ها",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101525",
+  "theme_color": "#101525",
+  "icons": [
+    { "src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

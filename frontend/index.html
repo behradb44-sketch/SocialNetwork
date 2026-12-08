@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101525">
+  <meta name="description" content="SocialNetwork؛ یک فضای دوستانه برای گفتگو و اشتراک نوشته‌ها">
+  <title>SocialNetwork | ارتباط، گفتگو، اشتراک</title>
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <section id="auth-screen" class="auth-screen hidden">
+    <div class="auth-panel">
+      <div class="brand-mark large">S<span>·</span></div>
+      <p class="eyebrow">یک جای تازه برای ارتباط</p>
+      <h1>دنیای گفتگوهای تو،<br><span class="gradient-text">همین‌جا شروع می‌شود.</span></h1>
+      <p class="auth-copy">با دوستانت حرف بزن، نوشته‌هایت را به اشتراک بگذار و لحظه‌هایت را ثبت کن.</p>
+      <div class="auth-features">
+        <span>✦ گفتگوی خصوصی و گروهی</span><span>✦ دیوار نوشته‌ها</span><span>✦ استوری ۲۴ ساعته</span>
+      </div>
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-mode="login">ورود</button>
+          <button class="auth-tab" data-auth-mode="register">ساخت حساب</button>
+        </div>
+        <form id="auth-form" class="form-stack">
+          <label id="display-name-wrap" class="field hidden">نام نمایشی<input id="display-name" maxlength="40" autocomplete="name" placeholder="مثلاً بهراد"></label>
+          <label class="field">نام کاربری<input id="username" required minlength="3" maxlength="24" autocomplete="username" placeholder="مثلاً behrad_12" dir="ltr"></label>
+          <label class="field">رمز عبور<input id="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="حداقل ۸ نویسه" dir="ltr"></label>
+          <p id="auth-error" class="form-error" role="alert"></p>
+          <button id="auth-submit" class="primary-button wide" type="submit">ورود به حساب <span>←</span></button>
+        </form>
+        <p class="auth-note">با ساخت حساب، موافقت می‌کنی که با دیگران محترمانه رفتار کنی و اطلاعات شخصی خودت را عمومی نکنی.</p>
+      </div>
+    </div>
+    <div class="auth-art" aria-hidden="true">
+      <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+      <div class="glass-card glass-card-main"><span class="glass-icon">✦</span><b>لحظه‌ها را به اشتراک بگذار</b><small>یک جامعه کوچک، گفتگوهای بزرگ</small></div>
+      <div class="glass-card glass-card-float"><span class="float-avatar">☺</span><div><b>صدای تو مهم است</b><small>بنویس، بخوان، پاسخ بده</small></div></div>
+      <div class="spark spark-one">✧</div><div class="spark spark-two">✦</div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="صفحه اصلی"><span class="brand-mark">S<span>·</span></span><span>Social<span class="brand-light">Network</span></span></a>
+      <div class="sidebar-label">فضای تو</div>
+      <nav class="side-nav" aria-label="بخش‌های برنامه">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>خانه</span><kbd>01</kbd></button>
+        <button class="nav-item" data-page="chats"><span class="nav-icon">◌</span><span>گفتگوها</span><kbd>02</kbd></button>
+        <button class="nav-item" data-page="stories"><span class="nav-icon">◉</span><span>استوری‌ها</span><kbd>03</kbd></button>
+        <button class="nav-item" data-page="game"><span class="nav-icon">✧</span><span>جرأت یا حقیقت</span><kbd>04</kbd></button>
+        <button class="nav-item" data-page="voice"><span class="nav-icon">◖</span><span>اتاق صوتی</span><kbd>05</kbd></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span>✦</span><p>یک گفتگوی خوب می‌تواند روز کسی را بهتر کند.</p></div>
+        <button id="logout-button" class="logout-button"><span>↪</span> خروج از حساب</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow" id="top-eyebrow">فضای اجتماعی تو</p><h2 id="page-title">خانه</h2></div>
+        <div class="top-actions"><span class="online-indicator"><i></i> آنلاین</span><button class="avatar-button" id="top-avatar" aria-label="پروفایل">ب</button></div>
+      </header>
+
+      <section id="page-home" class="page active-page">
+        <div class="welcome-banner">
+          <div><span class="banner-kicker">خوش اومدی به جمع ما</span><h1>سلام <span id="welcome-name">دوست من</span>! <span class="wave">✦</span></h1><p>امروز چه چیزی برای گفتن داری؟</p></div>
+          <div class="banner-orb"><span>✧</span></div>
+        </div>
+        <section class="stories-section">
+          <div class="section-heading"><div><span class="section-kicker">لحظه‌های کوتاه</span><h3>استوری‌ها</h3></div><button class="text-button" data-page="stories">مشاهده همه <span>←</span></button></div>
+          <div id="story-strip" class="story-strip"><div class="loading-line">در حال بارگذاری…</div></div>
+        </section>
+        <section class="composer-card">
+          <div class="composer-top"><div class="avatar avatar-self" id="composer-avatar">ب</div><div><b>چیزی برای گفتن داری؟</b><small>یک فکر، یک اتفاق یا یک جمله خوب…</small></div></div>
+          <form id="post-form"><textarea id="post-body" maxlength="1200" rows="2" placeholder="اینجا بنویس…" required></textarea><div class="composer-footer"><span class="character-count" id="post-count">۰ / ۱۲۰۰</span><button class="primary-button" type="submit">انتشار نوشته <span>↗</span></button></div></form>
+        </section>
+        <div class="section-heading feed-heading"><div><span class="section-kicker">گفتگوهای جمع</span><h3>نوشته‌های تازه</h3></div><span class="live-label"><i></i> تازه‌ها</span></div>
+        <div id="feed-list" class="feed-list"><div class="empty-loading">در حال دریافت نوشته‌ها…</div></div>
+      </section>
+
+      <section id="page-stories" class="page">
+        <div class="page-intro"><span class="section-kicker">۲۴ ساعت برای یک لحظه</span><h2>استوری‌های جمع</h2><p>استوری متنی بساز و لحظه‌هایت را تا ۲۴ ساعت با دیگران به اشتراک بگذار.</p></div>
+        <div class="story-create-card"><div class="story-create-symbol">＋</div><div><b>استوری تازه بساز</b><p>یک جمله کوتاه، یک حس خوب یا یک اتفاق روزمره.</p></div><button id="new-story-button" class="primary-button">ساخت استوری</button></div>
+        <div id="story-grid" class="story-grid"></div>
+      </section>
+
+      <section id="page-chats" class="page">
+        <div class="page-intro compact-intro"><span class="section-kicker">ارتباط مستقیم</span><h2>گفتگوهای تو</h2><p>گفتگوی خصوصی یا گروهی تازه شروع کن.</p></div>
+        <div class="chat-layout">
+          <aside class="chat-list-panel"><div class="chat-list-head"><b>پیام‌ها</b><button id="new-chat-button" class="icon-button" title="گفتگوی تازه">＋</button></div><div id="chat-list" class="chat-list"><div class="empty-small">هنوز گفتگویی نداری.</div></div></aside>
+          <div id="chat-window" class="chat-window"><div class="chat-placeholder"><div class="placeholder-icon">◌</div><h3>یک گفتگو را انتخاب کن</h3><p>یا با دکمه + یک گفتگوی تازه بساز.</p></div></div>
+        </div>
+      </section>
+
+      <section id="page-game" class="page">
+        <div class="page-intro"><span class="section-kicker">بازی دورهمی</span><h2>جرأت یا حقیقت؟</h2><p>یک بازی دوستانه با سؤال‌ها و چالش‌های بی‌خطر و بامزه.</p></div>
+        <div class="game-card"><div class="game-decoration">✧</div><div class="game-badge">وقت خوش‌گذرونیه</div><h2>نوبت توئه!</h2><p>یکی رو انتخاب کن و ببین چی نصیبت می‌شه.</p><div class="game-actions"><button class="truth-button" data-game-choice="truth"><span>؟</span><b>حقیقت</b><small>یک سؤال جالب</small></button><button class="dare-button" data-game-choice="dare"><span>✦</span><b>جرأت</b><small>یک چالش بامزه</small></button></div><div id="game-result" class="game-result hidden"><span id="game-result-kind">حقیقت</span><p id="game-result-text"></p><button id="next-game-button" class="text-button">یکی دیگه! ↻</button></div></div>
+        <p class="safe-game-note">یادت باشه: هرکس می‌تونه هر سؤالی یا چالشی رو رد کنه. امنیت و راحتی از بازی مهم‌تره.</p>
+      </section>
+
+      <section id="page-voice" class="page">
+        <div class="page-intro"><span class="section-kicker">گفتگوی زنده</span><h2>اتاق‌های صوتی</h2><p>برای دورهمی و صحبت گروهی.</p></div>
+        <div class="coming-card"><div class="coming-wave"><span>◖</span><i></i><i></i><i></i><i></i></div><span class="coming-badge">در حال توسعه</span><h2>به‌زودی صداتون رو می‌شنویم!</h2><p>اتاق‌های صوتی با میکروفون، مدیر اتاق و امکان پیوستن شنونده‌ها در مرحله بعد اضافه می‌شوند.</p><div class="coming-points"><span>میکروفون و قطع صدا</span><span>اتاق خصوصی و عمومی</span><span>مدیریت اعضا</span></div></div>
+      </section>
+
+      <section id="page-profile" class="page">
+        <div class="page-intro"><span class="section-kicker">حساب کاربری</span><h2>پروفایل تو</h2></div>
+        <div class="profile-card"><div class="profile-avatar" id="profile-avatar">ب</div><h2 id="profile-name">کاربر</h2><p id="profile-username">@username</p><span class="profile-note">به جمع SocialNetwork خوش اومدی.</span></div>
+      </section>
+
+      <footer class="site-footer"><span>SocialNetwork</span><span>با احترام، مهربانی و امنیت کنار هم باشیم.</span><a href="/docs" target="_blank" rel="noreferrer">API</a></footer>
+    </main>
+
+    <aside class="rightbar">
+      <div class="rightbar-profile"><div class="avatar avatar-self" id="right-avatar">ب</div><div><b id="right-name">کاربر</b><small id="right-username">@username</small></div><span class="profile-dot"></span></div>
+      <div class="right-divider"></div>
+      <div class="right-section-title"><b>یادآوری امروز</b><span>✧</span></div>
+      <div class="daily-card"><span class="daily-icon">☼</span><p>گاهی یک پیام ساده می‌تواند لبخند بزرگی بسازد.</p><small>یک کار خوب امروز</small></div>
+      <div class="right-section-title"><b>راهنمای کوتاه</b></div>
+      <div class="guideline-list"><div><span>01</span><p>با دیگران محترمانه حرف بزن.</p></div><div><span>02</span><p>اطلاعات خصوصی خودت را منتشر نکن.</p></div><div><span>03</span><p>در صورت ناراحتی، گفتگو را ترک کن.</p></div></div>
+      <div class="rightbar-bottom">نسخه آزمایشی <b>v0.1</b></div>
+    </aside>
+  </div>
+
+  <nav class="mobile-nav hidden" id="mobile-nav" aria-label="ناوبری موبایل">
+    <button class="mobile-nav-item active" data-page="home"><span>⌂</span><small>خانه</small></button>
+    <button class="mobile-nav-item" data-page="chats"><span>◌</span><small>گفتگو</small></button>
+    <button class="mobile-nav-item" data-page="stories"><span>◉</span><small>استوری</small></button>
+    <button class="mobile-nav-item" data-page="game"><span>✧</span><small>بازی</small></button>
+    <button class="mobile-nav-item" data-page="profile"><span>☺</span><small>پروفایل</small></button>
+  </nav>
+
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card"><div class="modal-heading"><div><span class="section-kicker">SocialNetwork</span><h3 id="modal-title">عنوان</h3></div><button class="icon-button" data-close-modal aria-label="بستن">×</button></div><div id="modal-content"></div></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  </script>
+</body>
+</html>
