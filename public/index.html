@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10121b">
+  <title>SocialNetwork</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SocialNetwork">
+        <span class="brand-mark">S</span><span>Social<span class="brand-light">Network</span></span>
+      </a>
+      <div class="top-actions">
+        <span class="online-dot"></span><span class="local-label">شبکه اجتماعی آنلاین</span>
+        <button class="icon-btn" id="topProfileBtn" title="پروفایل">♙</button>
+      </div>
+    </header>
+
+    <main id="appMain">
+      <section class="view active" id="storiesView">
+        <div class="section-heading">
+          <div><p class="eyebrow">لحظه‌های کوتاه</p><h1>استوری‌ها</h1><p class="muted">اتفاق‌های تازه‌ی آدم‌ها رو ببین.</p></div>
+          <button class="primary-btn" id="addStoryBtn">＋ استوری جدید</button>
+        </div>
+        <div class="story-strip" id="storyStrip"></div>
+        <div class="content-card story-intro">
+          <div class="intro-icon">◷</div>
+          <div><h3>لحظه‌ها برای همیشه نمی‌مونن</h3><p>استوری‌ها ۲۴ ساعت بعد از انتشار از سرور حذف می‌شن و برای همه کاربران منقضی می‌شن.</p></div>
+        </div>
+        <div class="section-heading compact"><div><h2>استوری‌های اخیر</h2><p class="muted">برای دیدن، روی یکی از دایره‌ها بزن.</p></div></div>
+        <div class="story-grid" id="storyGrid"></div>
+      </section>
+
+      <section class="view" id="postsView">
+        <div class="section-heading"><div><p class="eyebrow">گفت‌وگو و اشتراک‌گذاری</p><h1>پست‌ها</h1><p class="muted">فکرها و لحظه‌هات رو با بقیه به اشتراک بذار.</p></div></div>
+        <div class="composer content-card">
+          <div class="composer-head"><div class="avatar me-avatar" id="composerAvatar">ب</div><div><strong id="composerName">بهراد</strong><span class="muted small">چی تو ذهنته؟</span></div></div>
+          <textarea id="postText" placeholder="یه چیزی بنویس..." rows="3"></textarea>
+          <div class="image-preview-wrap" id="postImagePreviewWrap" hidden><img id="postImagePreview" alt="پیش‌نمایش تصویر"><button class="remove-image" id="removePostImage">×</button></div>
+          <div class="composer-footer"><div class="composer-tools"><label class="tool-btn" for="postImageInput">▧ <span>افزودن عکس</span></label><input type="file" id="postImageInput" accept="image/*" hidden><span class="muted small" id="postImageName">فقط متن هم می‌تونی منتشر کنی</span></div><button class="primary-btn" id="publishPostBtn">انتشار پست <span>↗</span></button></div>
+        </div>
+        <div class="search-box"><span>⌕</span><input id="postSearch" type="search" placeholder="جست‌وجو در پست‌ها..."><kbd>جست‌وجو</kbd></div>
+        <div class="feed-heading"><h2>آخرین پست‌ها</h2><span class="muted small" id="postCount"></span></div>
+        <div id="postFeed" class="post-feed"></div>
+      </section>
+
+      <section class="view" id="roomsView">
+        <div class="section-heading rooms-heading">
+          <div><p class="eyebrow">گفت‌وگوهای گروهی</p><h1>Rooms</h1><p class="muted">اتاق متنی یا صوتی خودت رو بساز.</p></div>
+          <button class="primary-btn" id="createRoomBtn">＋ ساخت اتاق</button>
+        </div>
+        <div class="room-local-notice room-online-notice"><span>●</span><div><strong>اتاق‌های آنلاین</strong><p>پیام‌ها بین اعضای اتاق همگام می‌شوند. در اتاق صوتی، برای صحبت میکروفون را روشن کن؛ مرورگر باید اجازه دسترسی به میکروفون داشته باشد.</p></div></div>
+        <div id="roomWorkspace" class="room-workspace" hidden></div>
+        <div id="roomBrowse">
+          <div class="room-filter-row">
+            <button class="room-filter active" data-room-filter="all">همه اتاق‌ها</button>
+            <button class="room-filter" data-room-filter="text">متنی</button>
+            <button class="room-filter" data-room-filter="voice">صوتی</button>
+          </div>
+          <div id="roomList" class="room-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="homeView">
+        <div class="section-heading"><div><p class="eyebrow">فضای شخصی تو</p><h1>خانه</h1><p class="muted">آدم‌ها رو پیدا کن و پروفایلت رو مدیریت کن.</p></div></div>
+        <div class="profile-card content-card">
+          <div class="profile-cover"></div>
+          <div class="profile-main"><div class="avatar profile-avatar" id="profileAvatar">ب</div><div class="profile-info"><h2 id="profileName">بهراد</h2><p id="profileHandle" class="muted">@behrad</p><p id="profileBio">به دنیای من خوش اومدی ✨</p></div><button class="outline-btn" id="editProfileBtn">ویرایش پروفایل</button></div>
+          <div class="profile-stats"><div><strong id="myPostStat">0</strong><span>پست</span></div><div><strong id="myStoryStat">0</strong><span>استوری فعال</span></div><div><strong>آنلاین</strong><span>نوع حساب</span></div></div>
+        </div>
+        <div class="content-card theme-card">
+          <div class="card-title"><div><h2>رنگ‌بندی برنامه</h2><p class="muted small">رنگ موردعلاقه‌ات رو برای تم انتخاب کن.</p></div><span class="title-icon">◈</span></div>
+          <div class="theme-picker" id="themePicker"></div>
+        </div>
+        <div class="content-card people-card">
+          <div class="card-title"><div><h2>پیدا کردن افراد</h2><p class="muted small">نام یا شناسه‌ی افراد رو جست‌وجو کن.</p></div><span class="title-icon">⌕</span></div>
+          <div class="search-box"><span>⌕</span><input id="userSearch" type="search" placeholder="مثلاً: نیما یا @nima"></div>
+          <div id="userResults" class="user-results"></div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">↪ خروج از حساب</button>
+        <p class="tiny-note">اطلاعات حساب، پست‌ها و استوری‌ها روی سرور ذخیره می‌شوند.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="ناوبری اصلی">
+      <button class="nav-item active" data-view="storiesView"><span class="nav-icon">◉</span><span>Story</span></button>
+      <button class="nav-item" data-view="postsView"><span class="nav-icon">▤</span><span>Post</span></button>
+      <button class="nav-item" data-view="roomsView"><span class="nav-icon">◉</span><span>Rooms</span></button>
+      <button class="nav-item" data-view="homeView"><span class="nav-icon">⌂</span><span>Home</span></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="بستن">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div id="storyViewer" class="story-viewer-overlay" hidden role="dialog" aria-modal="true" aria-label="نمایش استوری"></div>
+  <input type="file" id="storyImageInput" accept="image/*" hidden>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="rooms.js"></script>
+</body>
+</html>
