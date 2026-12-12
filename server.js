@@ -933,7 +933,7 @@ app.patch("/api/admin/requests/:id", requireAuth, requireOwner, async (req, res)
   } catch (e) { await client.query("ROLLBACK"); apiError(res, e, "بررسی درخواست انجام نشد."); }
   finally { client.release(); }
 });
-app.get("/api/admin/reports", requireAuth, requireModerator, async (_req, res) => {
+app.get("/api/admin/reports", requireAuth, requireModerator, async (req, res) => {
   try {
     const rows = await pool.query(`SELECT r.*,u.username,u.display_name,
         p.body AS post_body,p.image AS post_image,
